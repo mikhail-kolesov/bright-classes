@@ -1,0 +1,30 @@
+services:
+  caddy:
+    image: caddy:2-alpine
+    container_name: yasny-caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./site:/srv/site:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    # доступ к life_assistant (порт 8585 на хосте) из контейнера Caddy
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      - lead-backend
+
+  lead-backend:
+    build: ./backend
+    container_name: yasny-lead-backend
+    restart: unless-stopped
+    env_file: .env
+    expose:
+      - "8000"
+
+volumes:
+  caddy_data:
+  caddy_config:

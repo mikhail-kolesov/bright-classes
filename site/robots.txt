@@ -1,0 +1,6 @@
+# TODO: заменить example.com на реальный домен
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://example.com/sitemap.xml

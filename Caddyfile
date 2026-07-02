@@ -1,0 +1,24 @@
+# TODO: заменить example.com на реальный домен (везде в этом файле).
+# Caddy сам получит и будет продлевать SSL-сертификаты Let's Encrypt —
+# нужно только, чтобы A-записи домена указывали на IP этого сервера.
+
+example.com, www.example.com {
+	encode gzip
+
+	# заявки с формы → бэкенд
+	handle /api/* {
+		reverse_proxy lead-backend:8000
+	}
+
+	# статика лендинга
+	handle {
+		root * /srv/site
+		file_server
+	}
+}
+
+# life_assistant на поддомене (создать A-запись app.example.com → IP сервера).
+# 8585 — порт life_assistant на хосте.
+app.example.com {
+	reverse_proxy host.docker.internal:8585
+}
