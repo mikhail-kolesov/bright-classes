@@ -181,19 +181,62 @@ a { color: var(--accent-dark); }
 .link-arrow { font-weight: 700; text-decoration: none; }
 .link-arrow:hover { text-decoration: underline; }
 
-/* ---------- photo placeholders ---------- */
-/* Заменить на <img> с реальными фото; alt обязателен для SEO */
-.photo-ph {
+/* ---------- фото ---------- */
+/* Пока файла нет — виден тёплый градиент с alt-текстом вместо «битой» картинки */
+.photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  max-height: 460px;
+  object-fit: cover;
   border-radius: var(--radius);
-  min-height: 300px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  color: #fff;
   background: linear-gradient(135deg, #d9a066, #4f6f52);
+  color: #fff;
   font-size: 0.95rem;
   box-shadow: var(--shadow);
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin-top: 26px;
+}
+
+/* ---------- ценности ---------- */
+.values-title { margin: 44px 0 16px; }
+
+.values {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px 26px;
+}
+
+.values li {
+  padding-left: 26px;
+  position: relative;
+  color: var(--ink-soft);
+}
+
+.values li::before {
+  content: "🔸";
+  position: absolute;
+  left: 0;
+}
+
+.values-note {
+  margin-top: 22px;
+  max-width: 760px;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.enroll-note {
+  margin-top: 14px;
+  font-weight: 700;
+  color: var(--accent-dark);
 }
 
 /* ---------- steps ---------- */
@@ -316,8 +359,8 @@ details p { margin-top: 10px; color: var(--ink-soft); }
 
 /* ---------- mobile ---------- */
 @media (max-width: 800px) {
-  .hero-inner, .split { grid-template-columns: 1fr; }
-  .split-reverse figure { order: -1; }
+  .hero-inner, .split, .gallery { grid-template-columns: 1fr; }
+  .split-reverse .photo { order: -1; }
   .hero { padding: 36px 0 44px; }
   .section { padding: 44px 0; }
 
